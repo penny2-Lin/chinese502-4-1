@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>時光的修復師 - 詞語互動自學網</title>
+    <style>
+        :root {
+            --primary-color: #6a89cc;
+            --secondary-color: #f8c291;
+            --bg-color: #f7f9fc;
+            --text-color: #2f3542;
+            --correct-color: #2ecc71;
+            --wrong-color: #e74c3c;
+            --highlight-color: #3498db;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "Heiti TC", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 900px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 裝飾性背景元素 */
+        .container::before {
+            content: "⏳";
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 100px;
+            opacity: 0.05;
+            transform: rotate(15deg);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 10px;
+        }
+
+        .story-section {
+            line-height: 2.2;
+            font-size: 1.25em;
+            margin-bottom: 40px;
+            text-align: justify;
+        }
+
+        .blank {
+            display: inline-block;
+            min-width: 60px;
+            border-bottom: 2px dashed var(--highlight-color);
+            color: var(--highlight-color);
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 0 8px;
+            transition: all 0.3s;
+            margin: 0 2px;
+            text-decoration: none;
+        }
+
+        .blank.filled {
+            border-bottom: 2px solid var(--highlight-color);
+        }
+
+        .blank.correct {
+            color: var(--correct-color);
+            border-bottom-color: var(--correct-color);
+            text-decoration: none; /* 確保正確時沒有線 */
+        }
+
+        /* 錯誤詞語：紅色 + 刪除線 */
+        .blank.wrong {
+            color: var(--wrong-color);
+            border-bottom-color: var(--wrong-color);
+            text-decoration: line-through;
+            text-decoration-thickness: 2px;
+        }
+
+        .word-bank-container {
+            background: #f1f2f6;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.1em;
+        }
+
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .word-card {
+            background: white;
+            padding: 8px 15px;
+            border-radius: 10px;
+            border: 2px solid var(--primary-color);
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+            font-weight: bold;
+        }
+
+        .word-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .word-card.selected {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .info-panel {
+            background: #fff9e6;
+            border-left: 5px solid var(--secondary-color);
+            padding: 15px;
+            margin-top: 20px;
+            min-height: 80px;
+            border-radius: 5px;
+        }
+
+        .controls {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(106, 137, 204, 0.3);
+        }
+
+        button:hover {
+            background-color: #4a69bd;
+            transform: scale(1.05);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .illustration {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .avatar {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.8em; }
+            .story-section { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎨 時光的修復師</h1>
+
+    <div class="illustration">
+        <div class="avatar">👨‍🦳🔍💎</div>
+        <p style="color: #7f8c8d; font-style: italic;">「耐心，是修補破碎時光的第一個步驟。」</p>
+    </div>
+
+    <div class="story-section" id="story">
+        窗外的陽光灑進工作室，爺爺正戴著厚實的 <span class="blank" data-answer="防塵">【　　】</span> 面罩，全神貫注地對著桌上的石塊工作。他手中的 <span class="blank" data-answer="槌子">【　　】</span> 輕輕敲擊，隨著細碎的石屑飛散，一顆沉睡億萬年的 <span class="blank" data-answer="菊石">【　　】</span> 漸漸顯露出清晰的 <span class="blank" data-answer="輪廓">【　　】</span>。<br><br>
+
+        爺爺說，這是一場與時間的對話。他必須耐心地按照科學 <span class="blank" data-answer="步驟">【　　】</span>，小心地 <span class="blank" data-answer="撥開">【　　】</span> 雜亂的碎石，再將斷裂的部分重新 <span class="blank" data-answer="拼湊">【　　】</span>。看著爺爺細心地 <span class="blank" data-answer="修補">【　　】</span> 化石的 <span class="blank" data-answer="骨架">【　　】</span>，我感受到這不僅是技術，更是一份對生命的敬意。<br><br>
+
+        這讓我聯想起去年的那段 <span class="blank" data-answer="疫情">【　　】</span>。當時，社區的氣氛變得十分 <span class="blank" data-answer="緊繃">【　　】</span>，每個人都帶著不安的 <span class="blank" data-answer="情緒">【　　】</span>。媽媽在醫院的 <span class="blank" data-answer="急診">【　　】</span> 工作，整天忙碌奔波。雖然那段日子很辛苦，但在這場對抗病毒的戰役中，每一位醫護人員、快遞員甚至是守護鄰里的志工，都是守護家園的 <span class="blank" data-answer="英雄">【　　】</span>。<br><br>
+
+        爺爺放下工具，溫柔地對我說：「孩子，社會中的每個人都在盡責，沒有任何一份努力是 <span class="blank" data-answer="多餘">【　　】</span> 的。這些在平凡崗位上發光發熱的人，正是最 <span class="blank" data-answer="偉大">【　　】</span> 的存在。」
+    </div>
+
+    <div class="word-bank-container">
+        <h3>💡 詞庫區 (點選詞語填入文中)</h3>
+        <div class="word-bank" id="wordBank">
+            <!-- 詞語會動態生成 -->
+        </div>
+    </div>
+
+    <div class="info-panel" id="infoPanel">
+        請點擊詞語，看看它的意思吧！
+    </div>
+
+    <div class="controls">
+        <button onclick="checkAnswers()">✅ 核對答案</button>
+        <button onclick="resetGame()" style="background-color: #95a5a6; margin-left: 10px;">🔄 重置</button>
+    </div>
+</div>
+
+<script>
+    const wordData = [
+        { word: "急診", def: "在醫療院所中對重病傷患所做的緊急診治。", exp: "因為一場意外車禍，他被送往醫院急診。" },
+        { word: "緊繃", def: "形容心情緊張或神情嚴肅不自然。", exp: "上了一整天的班，情緒緊繃，回家後終於可以好好放鬆了。" },
+        { word: "情緒", def: "泛指心情，心理狀態。", exp: "由於老師的安撫，使我緊張的情緒慢慢緩和下來。" },
+        { word: "疫情", def: "流行性或急性傳染病的發生與發展情況。", exp: "這波流感的疫情非常嚴峻，大家要提高警覺。" },
+        { word: "偉大", def: "形容成就卓越非凡，影響極大。", exp: "善盡責任就是平凡中的偉大。" },
+        { word: "英雄", def: "才能超群出眾的人。", exp: "只要能戰勝挫折，每個人都是自己的英雄。" },
+        { word: "修補", def: "修理與補好。", exp: "這件褲子破了，需要找人來修補。" },
+        { word: "步驟", def: "比喻做事的程序。", exp: "按照步驟一步一步來，才能把事情做得又快又好。" },
+        { word: "菊石", def: "古代軟體動物，具有漩渦狀外殼化石。", exp: "這個稀有的菊石化石保存在博物館裡。" },
+        { word: "防塵", def: "防止灰塵。", exp: "紗窗不但可以防蚊，也兼具防塵的功效。" },
+        { word: "槌子", def: "敲擊器物的工具。", exp: "爸爸拿著槌子想在牆上釘釘子掛畫。" },
+        { word: "多餘", def: "剩下來的或不必要的。", exp: "多餘的話不必多說，以免傷了人而不自覺。" },
+        { word: "撥開", def: "將物推開或分開。", exp: "他試著用手撥開茂密的草叢，探路前進。" },
+        { word: "輪廓", def: "構成圖形的外緣線條或大概情況。", exp: "火災原因在警方調查後，已逐漸現出輪廓。" },
+        { word: "拼湊", def: "將零星的事物聚合起來。", exp: "這件往事的真相需要透過回憶慢慢拼湊。" },
+        { word: "骨架", def: "支撐物體的架構或人的體格。", exp: "這棟大樓是用堅固的鋼筋骨架建造的。" }
+    ];
+
+    let selectedWord = null;
+    let selectedWordElement = null;
+
+    function init() {
+        const bank = document.getElementById('wordBank');
+        const shuffled = [...wordData].sort(() => Math.random() - 0.5);
+        
+        bank.innerHTML = '';
+        shuffled.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'word-card';
+            div.textContent = item.word;
+            div.onclick = () => selectWord(div, item);
+            bank.appendChild(div);
+        });
+
+        document.querySelectorAll('.blank').forEach(blank => {
+            blank.onclick = () => fillBlank(blank);
+        });
+    }
+
+    function selectWord(element, data) {
+        if (selectedWordElement) {
+            selectedWordElement.classList.remove('selected');
+        }
+        
+        selectedWord = data.word;
+        selectedWordElement = element;
+        element.classList.add('selected');
+
+        const info = document.getElementById('infoPanel');
+        info.innerHTML = `<strong>【${data.word}】</strong><br>解釋：${data.def}<br><em>例句：${data.exp}</em>`;
+    }
+
+    function fillBlank(blank) {
+        if (!selectedWord) {
+            const info = document.getElementById('infoPanel');
+            info.innerHTML = `<span style="color:var(--wrong-color)">請先從下方的詞庫點選一個詞語！</span>`;
+            return;
+        }
+
+        blank.textContent = `【${selectedWord}】`;
+        blank.classList.add('filled');
+        blank.classList.remove('correct', 'wrong');
+        
+        selectedWordElement.classList.remove('selected');
+        selectedWord = null;
+        selectedWordElement = null;
+    }
+
+    function checkAnswers() {
+        const blanks = document.querySelectorAll('.blank');
+        let correctCount = 0;
+
+        blanks.forEach(blank => {
+            const textContent = blank.textContent.trim();
+            // 移除括號進行比對
+            const userAnswer = textContent.replace(/【|】/g, '').trim();
+            const correctAnswer = blank.getAttribute('data-answer');
+
+            if (userAnswer === correctAnswer) {
+                blank.classList.add('correct');
+                blank.classList.remove('wrong');
+                correctCount++;
+            } else {
+                // 如果是空格或錯誤答案，標示為錯誤
+                if (userAnswer !== "　　") {
+                    blank.classList.add('wrong');
+                    blank.classList.remove('correct');
+                }
+            }
+        });
+
+        const info = document.getElementById('infoPanel');
+        if (correctCount === blanks.length) {
+            info.innerHTML = `<strong style="color:var(--correct-color)">太棒了！全部正確！你是一位優秀的詞語小博士！🌟</strong>`;
+        } else {
+            info.innerHTML = `<strong style="color:var(--wrong-color)">還差一點點喔！檢查看看紅色的「刪除線」詞語，再試一次吧！💪</strong>`;
+        }
+    }
+
+    function resetGame() {
+        document.querySelectorAll('.blank').forEach(blank => {
+            blank.textContent = '【　　】';
+            blank.classList.remove('filled', 'correct', 'wrong');
+        });
+        document.getElementById('infoPanel').textContent = '遊戲已重置，請點擊詞語重新開始。';
+        init();
+    }
+
+    window.onload = init;
+</script>
+
+</body>
+</html>
